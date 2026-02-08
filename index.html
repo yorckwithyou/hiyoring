@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiyori & Yori - 1st Mensiversary</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Nunito:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'soft-pink': '#FFC0CB',
+                        'deep-pink': '#FF69B4',
+                        'cream': '#FFFDD0',
+                        'pastel-blue': '#AEC6CF',
+                        'elegant-cream': '#F9F7F2',
+                        'soft-gold': '#D4AF37',
+                        'dusty-rose': '#C08081',
+                        'slate-dark': '#2C2C2C',
+                    },
+                    fontFamily: {
+                        'handwriting': ['"Dancing Script"', 'cursive'],
+                        'body': ['"Nunito"', 'sans-serif'],
+                        'serif-title': ['"Playfair Display"', 'serif'],
+                        'serif-body': ['"Lora"', 'serif'],
+                        'script-elegant': ['"Great Vibes"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom Scrollbar for Overlay */
+        .overlay-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .overlay-scrollbar::-webkit-scrollbar-track {
+            background: #F9F7F2;
+        }
+        .overlay-scrollbar::-webkit-scrollbar-thumb {
+            background: #C08081;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 h-screen flex items-center justify-center overflow-hidden relative">
+
+    <!-- Floating Hearts Background -->
+    <div id="hearts-container" class="absolute inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Mobile Warning -->
+    <div class="md:hidden fixed inset-0 z-50 bg-white flex flex-col items-center justify-center p-6 text-center">
+        <i class="fas fa-mobile-alt text-4xl text-deep-pink mb-4"></i>
+        <p class="font-body text-gray-700">Website ini didesain untuk dilihat di layar yang lebih besar (Tablet/Laptop) agar pengalaman membaca bukunya maksimal. Silakan putar perangkatmu atau gunakan PC!</p>
+    </div>
+
+    <!-- Book Container (Resized to 450x600) -->
+    <div class="relative w-[450px] h-[600px] perspective-1500">
+        <div id="book" class="relative w-full h-full preserve-3d">
+            
+            <!-- Sheet 1: Cover & Music -->
+            <div class="sheet absolute w-full h-full transition-transform duration-1000 transform-style-3d origin-left z-30" id="sheet-1">
+                
+                <!-- Front: Cover -->
+                <div class="front absolute w-full h-full bg-soft-pink shadow-xl backface-hidden flex items-center justify-center" style="background-image: url('https://www.transparenttextures.com/patterns/cubes.png');">
+                     <!-- Binding Gradient -->
+                    <div class="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-black/40 via-black/10 to-transparent z-10 pointer-events-none"></div>
+                    
+                    <div class="bg-white/80 p-8 rounded-xl shadow-lg text-center border-4 border-deep-pink/30 relative z-20 w-3/4">
+                        <h1 class="font-handwriting text-4xl text-deep-pink mb-4">Happy 1st Mensiversary</h1>
+                        <div class="w-48 h-48 mx-auto mb-4 bg-gray-200 rounded-full overflow-hidden border-4 border-white shadow-md relative group">
+                            <img src="https://placehold.co/400x400/pink/white?text=Foto+Kita" alt="Hiyori & Yori" class="object-cover w-full h-full" id="cover-photo">
+                            <label for="upload-cover" class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer text-white font-bold text-sm">
+                                Ganti Foto
+                            </label>
+                            <input type="file" id="upload-cover" class="hidden" accept="image/*">
+                        </div>
+                        <h2 class="font-handwriting text-3xl text-gray-800">Hiyori <span class="text-deep-pink">&</span> Yori</h2>
+                        <div class="flex flex-col gap-2 mt-4">
+                            <button class="bg-deep-pink text-white px-5 py-2 rounded-full hover:bg-pink-600 transition shadow-lg animate-bounce text-sm" onclick="nextPage(1)">
+                                Buka Buku <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                            <button onclick="showAboutOverlay()" class="text-xs text-gray-500 hover:text-deep-pink underline decoration-dotted bg-transparent border-none cursor-pointer">
+                                About Hiyori (The Muse)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Back: Music Player -->
+                <div class="back absolute w-full h-full bg-cream shadow-xl backface-hidden rotate-y-180 flex items-center justify-center">
+                    <!-- Binding Gradient -->
+                    <div class="absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-black/30 via-black/5 to-transparent z-10 pointer-events-none"></div>
+
+                    <div class="w-full h-full p-8 flex flex-col items-center bg-[url('https://www.transparenttextures.com/patterns/paper.png')]">
+                        <h2 class="font-handwriting text-3xl text-gray-700 mb-4 border-b-2 border-deep-pink pb-2">Our Song</h2>
+                        
+                        <div class="bg-white p-4 rounded-2xl shadow-lg w-full max-w-xs border border-gray-100">
+                            <div class="w-full h-40 bg-pastel-blue rounded-xl mb-4 flex items-center justify-center overflow-hidden relative">
+                                <i class="fas fa-music text-5xl text-white opacity-50 animate-pulse"></i>
+                                <img id="album-art" src="assets/hiyoring.jfif" class="absolute inset-0 w-full h-full object-cover opacity-80">
+                            </div>
+                            
+                            <div class="text-center mb-4">
+                                <h3 class="font-bold text-xl text-gray-800 truncate" id="song-title">Ah!</h3>
+                                <p class="text-xs text-gray-500 truncate" id="song-artist">Our Favorite Song</p>
+                            </div>
+
+                            <audio id="audio-player" controls preload="auto" class="w-full mb-2 h-8">
+                                <source src="assets/Ah.mp3" type="audio/mpeg">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-white/60 rounded-lg text-center max-w-xs italic">
+                            <p class="font-handwriting text-xl text-gray-700">"Setiap denger lagu ini, aku selalu inget kamu..."</p>
+                        </div>
+
+                        <button class="absolute left-2 top-1/2 bg-white/50 hover:bg-white p-2 rounded-full text-deep-pink shadow-md text-sm" onclick="prevPage(1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sheet 2: Wishes & Photostrip -->
+            <div class="sheet absolute w-full h-full transition-transform duration-1000 transform-style-3d origin-left z-20" id="sheet-2">
+                
+                <!-- Front: Wishes -->
+                <div class="front absolute w-full h-full bg-pink-50 shadow-xl backface-hidden flex items-center justify-center">
+                    <div class="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-black/40 via-black/10 to-transparent z-10 pointer-events-none"></div>
+
+                     <div class="w-full h-full p-8 flex flex-col border-r-2 border-gray-200 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]">
+                        <h2 class="font-handwriting text-3xl text-deep-pink mb-4 text-center">Harapan untuk Kita</h2>
+                        
+                        <div class="flex-1 overflow-y-auto pr-1 custom-scrollbar space-y-3">
+                            <div class="bg-white p-3 rounded-lg shadow-sm transform hover:scale-105 transition-transform duration-300 border-l-4 border-deep-pink">
+                                <p class="font-body text-sm text-gray-700">✨ Semoga di bulan-bulan berikutnya kita makin saling ngerti satu sama lain.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg shadow-sm transform hover:scale-105 transition-transform duration-300 border-l-4 border-blue-400">
+                                <p class="font-body text-sm text-gray-700">✨ Semoga kita bisa terus ketawa bareng kayak sekarang.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg shadow-sm transform hover:scale-105 transition-transform duration-300 border-l-4 border-yellow-400">
+                                <p class="font-body text-sm text-gray-700">✨ Semoga Hiyori & Yori langgeng terus untuk waktu yang lama!</pa>
+                            </div>
+                            
+                            <div class="bg-white p-3 rounded-lg shadow-sm border-dashed border-2 border-gray-300">
+                                 <p class="font-body text-gray-400 italic text-center text-xs">Aku sayang kamu! ❤️</p>
+                            </div>
+                        </div>
+
+                        <button class="absolute right-2 top-1/2 bg-white/50 hover:bg-white p-2 rounded-full text-deep-pink shadow-md text-sm" onclick="nextPage(2)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                     </div>
+                </div>
+
+                <!-- Back: Photostrip -->
+                <div class="back absolute w-full h-full bg-blue-50 shadow-xl backface-hidden rotate-y-180 flex items-center justify-center">
+                    <div class="absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-black/30 via-black/5 to-transparent z-10 pointer-events-none"></div>
+
+                    <div class="w-full h-full p-4 flex flex-col items-center overflow-y-auto custom-scrollbar">
+                        <h2 class="font-handwriting text-2xl text-gray-700 mb-2 mt-2">Photostrip Maker</h2>
+                        
+                        <div class="flex flex-col gap-3 w-full h-full items-center">
+                            
+                            <!-- Controls (Top) -->
+                            <div class="w-full max-w-xs flex flex-col gap-2">
+                                <div class="grid grid-cols-3 gap-1">
+                                    <div class="bg-white p-1 rounded shadow-sm overflow-hidden">
+                                         <input type="file" id="photo1" accept="image/*" class="text-[8px] w-full text-slate-500 file:mr-1 file:py-1 file:px-1 file:rounded-full file:border-0 file:text-[8px] file:bg-violet-50 file:text-violet-700"/>
+                                    </div>
+                                    <div class="bg-white p-1 rounded shadow-sm overflow-hidden">
+                                         <input type="file" id="photo2" accept="image/*" class="text-[8px] w-full text-slate-500 file:mr-1 file:py-1 file:px-1 file:rounded-full file:border-0 file:text-[8px] file:bg-violet-50 file:text-violet-700"/>
+                                    </div>
+                                    <div class="bg-white p-1 rounded shadow-sm overflow-hidden">
+                                         <input type="file" id="photo3" accept="image/*" class="text-[8px] w-full text-slate-500 file:mr-1 file:py-1 file:px-1 file:rounded-full file:border-0 file:text-[8px] file:bg-violet-50 file:text-violet-700"/>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button onclick="generatePhotostrip()" class="flex-1 bg-deep-pink text-white py-1 rounded hover:bg-pink-600 transition text-xs font-bold shadow-sm">
+                                        <i class="fas fa-magic"></i> Generate
+                                    </button>
+                                    <button onclick="downloadPhotostrip()" id="download-btn" class="flex-1 bg-gray-800 text-white py-1 rounded hover:bg-black transition text-xs font-bold opacity-50 cursor-not-allowed shadow-sm" disabled>
+                                        <i class="fas fa-download"></i> Save
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Preview (Bottom) -->
+                            <div class="flex-1 w-full flex items-start justify-center overflow-hidden pb-4">
+                                <div class="h-[320px] bg-gray-200 rounded border-2 border-dashed border-gray-400 p-2 shadow-inner overflow-y-auto custom-scrollbar">
+                                    <canvas id="photostrip-canvas" class="w-full h-auto shadow-xl bg-white max-w-[180px]"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="absolute left-2 top-1/2 bg-white/50 hover:bg-white p-2 rounded-full text-deep-pink shadow-md text-sm" onclick="prevPage(2)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sheet 3: Letter & Closing -->
+            <div class="sheet absolute w-full h-full transition-transform duration-1000 transform-style-3d origin-left z-10" id="sheet-3">
+                
+                <!-- Front: Letter -->
+                <div class="front absolute w-full h-full bg-cream shadow-xl backface-hidden flex items-center justify-center">
+                    <div class="absolute left-0 top-0 bottom-0 w-10 bg-gradient-to-r from-black/40 via-black/10 to-transparent z-10 pointer-events-none"></div>
+                    
+                    <div class="w-full h-full p-6 flex flex-col items-center relative">
+                        <div id="letter-form" class="w-full max-w-xs bg-white p-6 rounded-xl shadow-xl transition-all duration-500 mt-10">
+                            <h2 class="font-handwriting text-2xl text-deep-pink mb-2 text-center">Pesan Untuk Yori</h2>
+                            <textarea id="wish-input" class="w-full h-28 p-3 border-2 border-pink-200 rounded focus:outline-none focus:border-deep-pink resize-none font-body bg-pink-50 text-xs" placeholder="Tulis pesan rahasia..."></textarea>
+                            
+                            <div class="mt-2 flex gap-2">
+                                <input type="text" id="fb-id" placeholder="FB Username" class="flex-1 p-2 border border-gray-300 rounded text-[10px]">
+                                <input type="text" id="line-id" placeholder="Line ID" value="yorckwithyou" class="flex-1 p-2 border border-gray-300 rounded text-[10px]">
+                            </div>
+
+                            <button onclick="createEnvelope()" class="w-full bg-deep-pink text-white py-2 mt-4 rounded font-bold hover:bg-pink-600 transition text-sm">
+                                <i class="fas fa-envelope"></i> Bungkus Pesan
+                            </button>
+                        </div>
+
+                        <div id="envelope-view" class="hidden flex-col items-center animate-fade-in w-full mt-8">
+                            <div class="relative w-40 h-28 bg-pink-200 rounded shadow-xl flex items-center justify-center cursor-pointer hover:rotate-1 transition-transform" id="envelope-visual">
+                                <div class="absolute inset-x-0 bottom-0 h-0 border-l-[80px] border-r-[80px] border-b-[56px] border-l-transparent border-r-transparent border-b-pink-300 rounded-b"></div>
+                                <div class="absolute inset-x-0 top-0 h-0 border-l-[80px] border-r-[80px] border-t-[44px] border-l-transparent border-r-transparent border-t-pink-400 rounded-t origin-top transition-transform duration-700" id="envelope-flap"></div>
+                                <i class="fas fa-heart text-red-500 text-xl z-10"></i>
+                            </div>
+
+                            <!-- Hidden Letter Template for Download -->
+                            <div id="hidden-letter-template" class="fixed -left-[9999px] top-0 w-[600px] bg-white p-12 flex flex-col items-center text-center border-[12px] border-pink-100 rounded-[2rem]">
+                                <h2 class="font-handwriting text-5xl text-deep-pink mb-8">Pesan Untuk Yori</h2>
+                                <div class="w-full h-0.5 bg-pink-200 mb-8"></div>
+                                <p id="letter-content-display" class="font-serif-body text-2xl text-gray-700 leading-relaxed italic mb-8 min-h-[200px] flex items-center justify-center whitespace-pre-wrap"></p>
+                                <div class="mt-auto flex flex-col items-center">
+                                    <div class="font-script-elegant text-4xl text-pink-400">With Love,</div>
+                                    <div class="text-sm text-gray-400 mt-2 tracking-widest uppercase">Hiyori</div>
+                                </div>
+                                <!-- Decor -->
+                                <i class="fas fa-heart text-pink-200 text-6xl absolute top-8 left-8 opacity-20 -rotate-12"></i>
+                                <i class="fas fa-heart text-pink-200 text-6xl absolute bottom-8 right-8 opacity-20 rotate-12"></i>
+                            </div>
+
+                            <div class="mt-6 w-full max-w-[240px] text-center">
+                                <p class="text-xs text-gray-500 mb-3 font-semibold px-2">
+                                    1. Download pesannya dulu <br>
+                                    2. Kirim manual ke ID Line di bawah ini
+                                </p>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="downloadLetterImage()" class="col-span-2 bg-slate-dark text-white py-2 rounded text-xs font-bold hover:bg-black flex items-center justify-center gap-2 mb-2 shadow-md">
+                                        <i class="fas fa-download"></i> Download Pesan
+                                    </button>
+                                    <a id="link-fb" href="#" target="_blank" class="bg-blue-600 text-white py-2 px-2 rounded text-center text-[10px] font-bold hover:bg-blue-700 opacity-50 pointer-events-none flex items-center justify-center gap-1">
+                                        <i class="fab fa-facebook-messenger"></i> FB
+                                    </a>
+                                    <a id="link-line" href="#" target="_blank" class="bg-green-500 text-white py-2 px-2 rounded text-center text-[10px] font-bold hover:bg-green-600 opacity-50 pointer-events-none flex items-center justify-center gap-1">
+                                        <i class="fab fa-line"></i> Line
+                                    </a>
+                                    <button onclick="resetLetter()" class="col-span-2 text-gray-400 text-[10px] hover:text-deep-pink mt-2">Edit Pesan Lagi</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="absolute right-2 top-1/2 bg-white/50 hover:bg-white p-2 rounded-full text-deep-pink shadow-md text-sm" onclick="nextPage(3)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Back: Closing -->
+                <div class="back absolute w-full h-full bg-pink-100 shadow-xl backface-hidden rotate-y-180 flex items-center justify-center">
+                    <div class="absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-black/30 via-black/5 to-transparent z-10 pointer-events-none"></div>
+                    <div class="text-center p-8">
+                        <h1 class="font-handwriting text-5xl text-deep-pink mb-4">I Love You!</h1>
+                        <p class="font-body text-lg text-gray-700">Terima kasih sudah menemani aku selama 1 bulan ini.</p>
+                        <p class="font-body text-md text-gray-500 mt-2">Let's make more memories! ❤️</p>
+                        
+                        <div class="mt-6">
+                            <button onclick="prevPage(3)" class="bg-white text-deep-pink px-5 py-2 rounded-full shadow hover:bg-gray-50 transition text-sm">
+                                <i class="fas fa-undo mr-2"></i> Baca Lagi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Overlay for About Hiyori -->
+    <div id="about-overlay" class="fixed inset-0 z-[60] bg-elegant-cream text-slate-dark font-serif-body overflow-y-auto hidden overlay-scrollbar selection:bg-soft-gold selection:text-white">
+        <!-- Background Pattern for Whole Page -->
+        <div class="fixed inset-0 z-0 opacity-40 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+    
+        <!-- Navigation -->
+        <nav class="fixed top-0 w-full bg-elegant-cream/90 backdrop-blur-sm z-50 border-b border-soft-gold/20 animate-fade-in">
+            <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+                <button onclick="hideAboutOverlay()" class="text-sm uppercase tracking-widest hover:text-dusty-rose transition">
+                    <i class="fas fa-arrow-left mr-2"></i> Back to Book
+                </button>
+                <div class="font-serif-title text-xl font-bold tracking-wider">Hiyori.</div>
+            </div>
+        </nav>
+    
+        <!-- Hero Section -->
+        <section class="min-h-screen flex flex-col items-center justify-center text-center px-4 pt-20 relative animate-fade-in">
+            <div class="absolute inset-0 z-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/flower-trail.png')]"></div>
+            
+            <div class="relative z-10 max-w-3xl">
+                <span class="font-script-elegant text-5xl md:text-7xl text-dusty-rose mb-4 block">The One & Only</span>
+                <h1 class="font-serif-title text-6xl md:text-8xl font-bold mb-6 tracking-tight text-slate-dark">
+                    Hiyori
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 max-w-lg mx-auto leading-relaxed italic">
+                    "Not just a girlfriend, but a masterpiece of kindness, chaos, and love."
+                </p>
+                <div class="mt-8 w-24 h-1 bg-soft-gold mx-auto"></div>
+            </div>
+    
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 animate-bounce">
+                <i class="fas fa-chevron-down text-soft-gold text-2xl"></i>
+            </div>
+        </section>
+    
+        <!-- About Section -->
+        <section class="py-20 px-6 bg-white animate-fade-in">
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative order-2 md:order-1 group">
+                    <div class="absolute inset-0 bg-soft-gold/20 transform translate-x-4 translate-y-4 rounded-lg transition-transform group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                    <img src="assets/download.jfif" alt="Hiyori Portrait" class="relative rounded-lg shadow-xl w-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                </div>
+                
+                <div class="order-1 md:order-2">
+                    <h2 class="font-serif-title text-4xl mb-6">About Her</h2>
+                    <p class="text-gray-600 mb-6 leading-loose">
+                        Hiyori adalah definisi dari keindahan yang tak terduga. Seseorang yang bisa membuat hari mendung menjadi cerah hanya dengan senyumannya (cihuuyyyy). Dia memiliki kombinasi langka antara sifat lucu dan manja yang menggemaskan dan seluruh cintaa di hatinya yang luar biasa muaahh.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-loose">
+                        Di mata dunia, dia mungkin hanya satu orang. Tapi di mata Yori, dia adalah dunianya. Dia adalah orang yang selalu ada di setiap sudut setiap tempat. Dia adalah orang yang selalu ada di setiap hari setiap malam. Dia yang selalu hadir dalam setiap momen, baik suka maupun duka.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 text-sm uppercase tracking-wider text-dusty-rose font-bold">
+                        <div class="border-l-2 border-soft-gold pl-4">
+                            <span class="block text-gray-400 text-xs font-normal capitalize">Role</span>
+                            Main Character
+                        </div>
+                        <div class="border-l-2 border-soft-gold pl-4">
+                            <span class="block text-gray-400 text-xs font-normal capitalize">Specialty</span>
+                            Stealing Hearts
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Skills Section -->
+        <section class="py-20 px-6 bg-elegant-cream relative overflow-hidden animate-fade-in">
+            <div class="max-w-6xl mx-auto relative z-10">
+                <h2 class="font-serif-title text-4xl text-center mb-16">Her Exceptional Skills</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Skill 1 -->
+                    <div class="bg-white p-8 rounded-none border border-gray-100 hover:shadow-2xl hover:-translate-y-2 transition duration-500 text-center group">
+                        <div class="w-16 h-16 bg-pink-50 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-pink-100 transition">
+                            <i class="fas fa-heart text-2xl text-dusty-rose"></i>
+                        </div>
+                        <h3 class="font-serif-title text-xl mb-3">Best Girlfriend</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Memiliki kemampuan alami untuk membuat pasangannya merasa menjadi orang paling beruntung di dunia hihi..
+                        </p>
+                    </div>
+    
+                    <!-- Skill 2 -->
+                    <div class="bg-white p-8 rounded-none border border-gray-100 hover:shadow-2xl hover:-translate-y-2 transition duration-500 text-center group">
+                        <div class="w-16 h-16 bg-yellow-50 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-yellow-100 transition">
+                            <i class="fas fa-sun text-2xl text-soft-gold"></i>
+                        </div>
+                        <h3 class="font-serif-title text-xl mb-3">Mood Booster</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Ahli dalam mengubah "bad day" menjadi "best day" hanya dengan satu kalimat penenang atau pesan singkat.
+                        </p>
+                    </div>
+    
+                    <!-- Skill 3 -->
+                    <div class="bg-white p-8 rounded-none border border-gray-100 hover:shadow-2xl hover:-translate-y-2 transition duration-500 text-center group">
+                        <div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-blue-100 transition">
+                            <i class="fas fa-magic text-2xl text-blue-400"></i>
+                        </div>
+                        <h3 class="font-serif-title text-xl mb-3">Cute Aggression</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Seringkali terlalu lucu sampai-sampai membuat orang di sekitarnya ingin mencubit pipinya (tapi cuma Yori yang boleh!!!!!😤).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Certification Section (Cute Version) -->
+        <section class="py-24 px-6 bg-pink-50 text-gray-700 text-center relative overflow-hidden animate-fade-in" id="certificate-section">
+            <!-- Cute Background Elements -->
+            <div class="absolute inset-0 z-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/heart-necklace.png')]"></div>
+            <div class="absolute top-0 left-0 w-32 h-32 bg-pink-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+            <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-8 left-20 w-32 h-32 bg-purple-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+
+            <!-- Cute Border Frame -->
+            <div class="absolute inset-4 border-4 border-dashed border-pink-300 rounded-3xl pointer-events-none z-10"></div>
+            
+            <!-- Download Button -->
+            <div class="absolute top-8 right-8 z-30">
+                <button onclick="downloadCertificate()" class="bg-white text-deep-pink px-4 py-2 rounded-full shadow-lg hover:bg-pink-100 transition font-bold text-sm border-2 border-pink-200">
+                    <i class="fas fa-download mr-2"></i> Simpan
+                </button>
+            </div>
+
+            <div class="max-w-5xl mx-auto relative z-20 bg-white p-12 md:p-16 rounded-[2rem] shadow-2xl border-[12px] border-pink-100 aspect-[1.4/1] flex flex-col justify-center items-center" id="certificate-content">
+                <div class="mb-6 animate-bounce">
+                    <i class="fas fa-heart text-5xl text-deep-pink drop-shadow-md"></i>
+                </div>
+                
+                <h2 class="font-serif-title text-4xl md:text-5xl mb-2 text-gray-800 tracking-wide font-bold">Certificate of Cuteness</h2>
+                <p class="text-pink-400 font-bold uppercase tracking-[0.3em] text-xs mb-6">Awarded With Love To</p>
+                
+                <!-- Nama Hiyori -->
+                <div class="font-script-elegant text-8xl md:text-[8rem] mb-6 text-deep-pink py-2 drop-shadow-sm transform -rotate-2 leading-tight">
+                    Hiyori
+                </div>
+                
+                <p class="text-lg md:text-xl font-serif-body text-gray-600 max-w-3xl mx-auto leading-relaxed mb-8 px-12">
+                    "For outstanding performance in being the most adorable, patient, and beautiful girlfriend in the universe. Officially recognized as <strong class="text-deep-pink block mt-2 text-2xl">The Best Girlfriend Ever</strong>"
+                </p>
+                
+                <div class="mt-4 flex justify-center items-end gap-16">
+                    <div class="text-center flex flex-col items-center">
+                        <div class="font-script-elegant text-4xl text-gray-700 mb-2">Yori</div>
+                        <div class="h-0.5 w-32 bg-pink-300 mb-2"></div>
+                        <div class="text-[10px] uppercase tracking-[0.2em] text-pink-400 font-bold">Authorized Signature</div>
+                    </div>
+                    <div class="relative w-28 h-28 flex items-center justify-center">
+                        <div class="absolute inset-0 border-4 border-pink-300 border-dashed rounded-full animate-spin-slow"></div>
+                        <div class="w-24 h-24 bg-pink-50 rounded-full flex flex-col items-center justify-center border-2 border-pink-200 shadow-inner">
+                            <i class="fas fa-check-circle text-deep-pink text-2xl mb-1"></i>
+                            <span class="text-[8px] uppercase font-bold text-pink-500 leading-tight tracking-wider">Official<br>Girlfriend<br>Verified</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Decor Icons -->
+                <i class="fas fa-star text-yellow-300 absolute top-8 left-8 text-2xl animate-pulse"></i>
+                <i class="fas fa-star text-yellow-300 absolute bottom-8 right-8 text-2xl animate-pulse" style="animation-delay: 1s;"></i>
+                <i class="fas fa-heart text-pink-200 absolute top-16 right-16 text-xl opacity-60 transform rotate-12"></i>
+                <i class="fas fa-heart text-pink-200 absolute bottom-16 left-16 text-xl opacity-60 transform -rotate-12"></i>
+            </div>
+        </section>
+    
+        <!-- Footer -->
+        <footer class="bg-elegant-cream py-8 text-center border-t border-gray-200">
+            <p class="font-serif-body text-gray-500 text-sm italic">Designed with love by Yori.</p>
+        </footer>
+    </div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- html2canvas for Certificate Download -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
